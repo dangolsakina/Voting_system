@@ -13,13 +13,15 @@ return new class extends Migration
     {
     Schema::create('candidates', function (Blueprint $table) {
         $table->id();
+        
         $table->string('Name');
+        $table->integer('CandidateId');
         $table->string('PartyName');
         $table->string('Position');
         $table->integer('Age');
         $table->string('Gender');
         $table->string('Photo')->nullable();
-        $table->integer('votes')->default(0);
+       // $table->integer('votes')->default(0);
         $table->timestamps();
     });
     }

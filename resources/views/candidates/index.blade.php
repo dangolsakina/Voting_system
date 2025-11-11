@@ -22,7 +22,7 @@
           <th class="border p-2">Position</th>
           <th class="border p-2">Age</th>
           <th class="border p-2">Gender</th>
-          <th class="border p-2">Votes</th>
+          <th class="border p-2">CandidateId</th>
           <th class="border p-2">Action</th>
         </tr>
       </thead>
@@ -41,10 +41,8 @@
             <td class="border p-2">{{ $candidate->Position }}</td>
             <td class="border p-2">{{ $candidate->Age }}</td>
             <td class="border p-2">{{ $candidate->Gender }}</td>
-            <td class="border p-2">{{ $candidate->Votes }}</td>
-            <td class="border p-2">
-              <a href="{{ route('vote', $candidate->id) }}" class="px-3 py-1 bg-blue-600 text-white rounded">Vote</a>
-            </td>
+            <td class="border p-2">{{ $candidate->CandidateId }}</td>
+            
           </tr>
         @endforeach
       </tbody>

@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class candidate extends Model
+class Candidate extends Model
 {
    protected $fillable = [
     'Name',
@@ -12,8 +12,14 @@ class candidate extends Model
     'Position',
     'Age',
     'Gender',
-    'votes',
+    'CandidateId',
+   // 'votes',
     'Photo',
 ];
+public function votes()
+{
+    return $this->hasMany(Vote::class);
+}
+
 
 }

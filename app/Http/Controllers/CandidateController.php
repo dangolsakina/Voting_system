@@ -23,12 +23,12 @@ class CandidateController extends Controller
         return view('candidates.index', compact('candidates'));
     }
 
-    public function vote($id)
+    /*public function vote($id)
     {
         $candidate = Candidate::findOrFail($id);
         $candidate->increment('votes');
         return redirect()->back()->with('success', 'Vote added!');
-    }
+    }*/
     // Show the add candidate form
 public function create()
 {
@@ -41,6 +41,7 @@ public function store(Request $request)
     // Validate form inputs
     $request->validate([
         'Name' => 'required|string|max:255',
+        'CandidateId' => 'required|integer|min:500|unique:candidates,CandidateId',
         'PartyName' => 'required|string|max:255',
         'Position' => 'required|string|max:100',
         'Age' => 'required|integer|min:18',
@@ -60,11 +61,12 @@ public function store(Request $request)
     // Create new candidate record
     Candidate::create([
         'Name' => $request->input('Name'),
+        'CandidateId' => $request->input('CandidateId'),
         'PartyName' => $request->input('PartyName'),
         'Position' => $request->input('Position'),
         'Age' => $request->input('Age'),
         'Gender' => $request->input('Gender'),
-        'votes' => 0, // initial votes
+        //'votes' => 0, // initial votes
         'Photo' => $photoPath,
     ]);
 

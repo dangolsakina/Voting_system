@@ -27,6 +27,7 @@
     <form action="{{ route('candidates.store') }}" method="POST" class="space-y-4" enctype="multipart/form-data">
         @csrf
         <input type="text" name="Name" placeholder="Name" class="w-full border p-2 rounded">
+        <input type="number" name="CandidateId" placeholder="Candidate Id" class="w-full border p-2 rounded">
         <input type="text" name="PartyName" placeholder="Party Name" class="w-full border p-2 rounded">
         <input type="text" name="Position" placeholder="Position" class="w-full border p-2 rounded">
         <input type="number" name="Age" placeholder="Age" class="w-full border p-2 rounded">

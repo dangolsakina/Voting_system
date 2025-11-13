@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CandidateController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\VoterdashboardController;
-use App\Http\Controllers\AdminController;
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\VoterController;
 Route::get('/votetable', [CandidateController::class, 'index']);
 Route::get('/vote/{id}', [CandidateController::class, 'vote'])->name('vote');
@@ -14,12 +14,15 @@ Route::post('/admin/candidates/store', [CandidateController::class, 'store'])->n
 Route::get('/', function () {
     return view('welcome');
 });
+/*
 Route::get('/login', function () {
     return view('login');
 })->name('login');
 Route::post('/login', function () {
     // Handle login logic here
-})->name('voter.login');
+})->name('voter.login');*/
+Route::get('/login',[LoginController::class,'showLoginForm'])->name('login');
+Route::post('/login',[LoginController::class,'login'])->name('voter.login');
 
 
 Route::get('/register', [RegisterController::class, 'showRegisterForm'])->name('register');

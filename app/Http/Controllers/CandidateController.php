@@ -14,6 +14,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Candidate;
+use App\Models\VotingRound;
 
 class CandidateController extends Controller
 {
@@ -32,7 +33,9 @@ class CandidateController extends Controller
     // Show the add candidate form
 public function create()
 {
-    return view('candidates.create'); // Blade view for admin
+    $rounds = VotingRound::all(); // fetch all rounds
+    return view('candidates.create', compact('rounds'));
+    //return view('candidates.create'); // Blade view for admin
 }
 
 // Store candidate in database
@@ -68,6 +71,7 @@ public function store(Request $request)
         'Gender' => $request->input('Gender'),
         //'votes' => 0, // initial votes
         'Photo' => $photoPath,
+        'round_id' =>$request->input('round_id'),
     ]);
 
     return redirect()->route('candidates.create')->with('success', 'Candidate added successfully!');

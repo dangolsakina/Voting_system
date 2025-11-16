@@ -13,13 +13,17 @@ class Candidate extends Model
     'Age',
     'Gender',
     'CandidateId',
-   // 'votes',
+    'round_id',
     'Photo',
 ];
 public function votes()
 {
     return $this->hasMany(Vote::class);
 }
+public function round()
+    {
+        return $this->belongsTo(VotingRound::class, 'round_id');
+    }
 
 
 }

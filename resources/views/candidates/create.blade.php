@@ -36,6 +36,15 @@
             <option value="Male">Male</option>
             <option value="Female">Female</option>
         </select>
+
+        <!-- Added Round Selection -->
+        <select name="round_id" class="w-full border p-2 rounded" required>
+            <option value="">Select Round</option>
+            @foreach($rounds as $round)
+                <option value="{{ $round->id }}">{{ $round->name }} ({{ $round->status }})</option>
+            @endforeach
+        </select>
+
         <input type="file" name="photo" placeholder="photo" class="w-full border p-2 rounded">
         <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded">Add Candidate</button>
     </form>

@@ -12,6 +12,7 @@ class Vote extends Model
         'user_id',
         'candidate_id',
         'position',
+        'round_id',
     ];
 
     // Relationship: each vote belongs to a user (voter)
@@ -24,5 +25,9 @@ class Vote extends Model
     public function candidate()
     {
         return $this->belongsTo(Candidate::class);
+    }
+    public function round()
+    {
+        return $this->belongsTo(VotingRound::class);
     }
 }

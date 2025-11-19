@@ -14,15 +14,7 @@ class VoterdashboardController extends Controller
        
         $candidates = Candidate::all()->groupBy('Position');
          return view('voterdashboard', compact('candidates'));
-       /* $activeRound = VotingRound::where('status', 'active')->first();
-
-    if (!$activeRound) {
-        return view('voterdashboard', ['candidates' => collect(), 'activeRound' => null]);
-    }
-
-    $candidates = Candidate::where('round_id', $activeRound->id)->get();
-
-    return view('voterdashboard', compact('candidates', 'activeRound'));*/
+       
     }
     public function voteHistory(){
         

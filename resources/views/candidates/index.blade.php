@@ -5,17 +5,17 @@
   <title>Voting System</title>
   @vite('resources/css/app.css')
 </head>
-<body class="bg-gray-100 flex justify-center items-center min-h-screen">
-  <div class="bg-white p-8 rounded-lg shadow-lg w-1/2 text-center">
+<body class="bg-gradient-to-r from-purple-300 to-indigo-600 flex justify-center items-center min-h-screen">
+  <div class="bg-purple p-8 rounded-lg shadow-lg w-1/2 text-center">
     <h1 class="text-3xl font-bold mb-6">Voting System</h1>
 
     @if(session('success'))
       <div class="mb-4 text-green-600">{{ session('success') }}</div>
     @endif
 
-    <table class="w-full border-collapse border border-gray-300">
+    <table class="w-full border-collapse border border--300">
       <thead>
-        <tr class="bg-gray-200">
+        <tr class="bg-200">
           <th class="border p-2">Photo</th>
           <th class="border p-2">Name</th>
           <th class="border p-2">PartyName</th>

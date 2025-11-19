@@ -5,9 +5,9 @@
     <title>Add Candidate</title>
     @vite('resources/css/app.css')
 </head>
-<body class="bg-gray-100 flex justify-center items-center min-h-screen">
+<body class="bg-gradient-to-r from-purple-300 to-indigo-600 flex justify-center items-center min-h-screen ">
 
-<div class="bg-white p-8 rounded-lg shadow-lg w-1/2">
+<div class="bg-purple p-8 rounded-lg shadow-lg w-1/2">
     <h1 class="text-3xl font-bold mb-6 text-center">Add Candidate</h1>
 
     @if(session('success'))
@@ -46,7 +46,7 @@
         </select>
 
         <input type="file" name="photo" placeholder="photo" class="w-full border p-2 rounded">
-        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded">Add Candidate</button>
+        <button type="submit" class="w-full bg-purple-400 text-white py-2 rounded">Add Candidate</button>
     </form>
 </div>
 

@@ -5,7 +5,7 @@
     <title>Vote History</title>
     @vite('resources/css/app.css')
 </head>
-<body class="bg-gray-100 min-h-screen">
+<body class="bg-gradient-to-r from-purple-300 to-indigo-600 min-h-screen    ">
 
     <nav class="bg-purple-600 text-white p-4 flex justify-between items-center">
         <h1 class="text-2xl font-bold">Vote History</h1>
@@ -18,7 +18,7 @@
             </form>
         </div>
     </nav>
-    <div class="container mx-auto mt-8 bg-white p-6 rounded-lg shadow-md">
+    <div class="container mx-auto mt-8 bg-gradient-to-r from-purple-300 to-indigo-600  p-6 rounded-lg shadow-md">
 
     <h2 class="text-2xl font-semibold mb-4">Your Voting History by Round</h2>
 

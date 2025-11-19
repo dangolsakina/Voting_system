@@ -14,7 +14,15 @@
     @if(session('error'))
         <p class="text-red-600 text-center mb-4">{{ session('error') }}</p>
     @endif
-
+     @if ($errors->any())
+        <div class="text-red-600 mb-4">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
     <form action="{{ route('voter.login') }}" method="POST" class="space-y-4">
         @csrf
 

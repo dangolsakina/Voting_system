@@ -5,10 +5,10 @@
     <title>Voter Dashboard</title>
     @vite('resources/css/app.css')
 </head>
-<body class="bg-gray-100 min-h-screen">
+<body class="bg-gradient-to-r from-purple-300 to-indigo-600  p-8">
 
     <nav class="bg-purple-600 text-white p-4 flex justify-between items-center">
-        <h1 class="text-2xl font-bold">Voter Dashboard</h1>
+        <h1 class="text-6xl font-bold">Voter Dashboard</h1>
         <div class="space-x-4">
             <a href="{{ route('voter.dashboard') }}" class="hover:underline">Home</a>
             <a href="{{ route('voter.history') }}" class="hover:underline">Vote History</a>

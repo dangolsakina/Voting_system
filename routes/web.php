@@ -1,12 +1,14 @@
 <?php
 
+use App\Http\Controllers\RegisterAdminController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CandidateController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\VoterdashboardController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\VotingRoundController;
-Route::get('/votetable', [CandidateController::class, 'index']);
+use App\Http\Controllers\AdminController;
+Route::get('/votetable', [CandidateController::class, 'index'])->name('candidates.index');
 Route::get('/vote/{id}', [CandidateController::class, 'vote'])->name('vote');
 // Show form to add a candidate
 Route::get('/admin/candidates/create', [CandidateController::class, 'create'])->name('candidates.create');
@@ -17,13 +19,16 @@ Route::get('/', function () {
 
 Route::get('/login',[LoginController::class,'showLoginForm'])->name('login');
 Route::post('/login',[LoginController::class,'login'])->name('voter.login');
-
-
 Route::get('/register', [RegisterController::class, 'showRegisterForm'])->name('register');
 Route::post('/register',[RegisterController::class, 'register'])->name('voter.register');
 
+Route::get('/admin/register',[RegisterAdminController::class, 'showAdminRegister'])->name('adminregister');
+Route::post('/admin/register',[RegisterAdminController::class, 'adminregister'])->name('admin.register');
+
 //show the candidates
 Route::get('/voterdashboard',[VoterdashboardController::class, 'showdashboard'])->name('voter.dashboard');
+
+Route::get('/admindashboard',[AdminController::class,'admindashboard'])->name('admins.dashboard');
 
 //for submiting vote
 Route::post('/voterdashboard/vote/{candidateId}', [VoterdashboardController::class, 'store'])->name('vote.cast');

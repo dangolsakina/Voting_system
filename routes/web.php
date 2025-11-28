@@ -43,3 +43,16 @@ Route::get('/round/create', [VotingRoundController::class, 'showCreateForm'])->n
 Route::post('/round/create', [VotingRoundController::class, 'createRound'])->name('round.store');
 Route::post('/round/{id}/close', [VotingRoundController::class, 'closeRound'])->name('round.close');
 Route::get('/rounds', [VotingRoundController::class, 'index'])->name('rounds.index');
+
+//admin edit
+Route::get('/admin/candidates', [CandidateController::class, 'manageCandidates'])
+    ->name('candidates.manage');
+
+Route::get('/candidates/{id}/edit', [CandidateController::class, 'edit'])
+    ->name('candidates.edit');
+
+Route::put('/candidates/{id}', [CandidateController::class, 'update'])
+    ->name('candidates.update');
+
+Route::delete('/candidates/{id}', [CandidateController::class, 'destroy'])
+    ->name('candidates.destroy');

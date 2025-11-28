@@ -17,25 +17,7 @@ class VotingRoundController extends Controller
     {
         return view('rounds.create'); // Blade view
     }
-    /*public function createRound(Request $request)
-    {
-        VotingRound::create([
-            'name' => $request->name,
-            'status' => 'active'
-        ]);
-
-        return back()->with('success', 'New voting round created');
-    }
-
-    // Close round
-    public function closeRound($id)
-    {
-        $round = VotingRound::find($id);
-        $round->status = 'closed';
-        $round->save();
-
-        return back()->with('success', 'Round closed');
-    }*/
+    
         public function createRound(Request $request)
     {
         $request->validate([
@@ -60,4 +42,5 @@ class VotingRoundController extends Controller
 
         return redirect()->back()->with('success', 'Round closed successfully!');
     }
+    
 }

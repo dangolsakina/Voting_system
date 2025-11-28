@@ -11,17 +11,45 @@ class VoterdashboardController extends Controller
 {
     public function showdashboard()
     {
-       
+       /*
         $candidates = Candidate::all()->groupBy('Position');
          return view('voterdashboard', compact('candidates'));
-       
+       */
+      // Get the active round (or latest round)
+    $activeRound = VotingRound::where('status', 'active')->first();
+
+    if (!$activeRound) {
+        return view('voterdashboard', [
+            'candidates' => [],
+            'activeRoundName' => 'No Active Round'
+        ]);
+    }
+
+    // Get only candidates belonging to this round
+    $candidates = Candidate::where('round_id', $activeRound->id)
+        ->get()
+        ->groupBy('Position');
+
+    return view('voterdashboard', [
+        'candidates' => $candidates,
+        'activeRoundName' => $activeRound->name
+    ]);
     }
     public function voteHistory(){
         
-        $rounds = VotingRound::with('votes.candidate')->get();
+       /* $rounds = VotingRound::with('votes.candidate')->get();
 
         return view('historypage', compact('rounds'));
-    }
+    */
+        $userId = auth()->id();  // logged-in voter ID
+
+    $rounds = VotingRound::with(['votes' => function ($query) use ($userId) {
+        $query->where('user_id', $userId);   // filter votes for only this voter
+    }, 'votes.candidate'])
+    ->get();
+
+    return view('historypage', compact('rounds'));
+        }
   
 public function store(Request $request, $candidateId)
 {

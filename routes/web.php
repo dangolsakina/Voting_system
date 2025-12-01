@@ -16,6 +16,11 @@ Route::post('/admin/candidates/store', [CandidateController::class, 'store'])->n
 Route::get('/', function () {
     return view('welcome');
 });
+Route::get('/admin/voter/reject/{id}',[AdminController::class,'reject'])->name('admin.reject');
+Route::get('/admin/voter/approve/{id}',[AdminController::class,'approve'])->name('admin.approve');
+Route::get('/admin/voter/pending',[AdminController::class,'pending'])->name('admin.pending');
+
+
 
 Route::get('/login',[LoginController::class,'showLoginForm'])->name('login');
 Route::post('/login',[LoginController::class,'login'])->name('voter.login');

@@ -6,7 +6,6 @@
 </head>
 <body class="bg-gradient-to-r from-purple-300 to-indigo-600 p-8">
 
-    <!-- Header -->
     <div class="flex justify-between items-center mb-8">
         <h1 class="text-6xl font-bold">Admin Dashboard</h1>
         <div class="flex gap-2">
@@ -18,6 +17,10 @@
                class="bg-purple-500 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300">
                 View Candidates
             </a>
+            <a href="{{ route('admin.pending') }}" 
+               class="bg-purple-500 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300">
+                Approve Voter
+            </a>
             <form action="{{ route('logout') }}" method="POST" class="inline">
                 @csrf
                 <button type="submit" class="bg-purple-500 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300">
@@ -27,7 +30,6 @@
         </div>
     </div>
 
-    <!-- Summary -->
     <div class="grid grid-cols-3 gap-6 mb-8">
         <div class="bg-white p-6 rounded-lg shadow">
             <h2 class="text-xl font-semibold">Total Candidates</h2>

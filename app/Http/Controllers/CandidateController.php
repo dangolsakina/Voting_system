@@ -20,9 +20,7 @@ class CandidateController extends Controller
 {
     public function index()
     {
-        /*$candidates = Candidate::all();
-        return view('candidates.index', compact('candidates'));
-    */
+       
          $rounds = VotingRound::with('candidates')
         ->orderByRaw("FIELD(status, 'active') ASC") // active last
         ->orderBy('created_at', 'desc')           // past rounds on top
@@ -32,24 +30,17 @@ class CandidateController extends Controller
     }
 
   
-    // Show the add candidate form
 public function create()
-{/*
-    $rounds = VotingRound::all(); // fetch all rounds
-    return view('candidates.create', compact('rounds'));
-   */
-  // Fetch only the active round (latest year)
+{
     $rounds = VotingRound::where('status', 'active')
-                ->orderBy('created_at', 'desc')  // latest first
+                ->orderBy('created_at', 'desc')  
                 ->get();
 
     return view('candidates.create', compact('rounds'));
 }
 
-// Store candidate in database
 public function store(Request $request)
 {
-    // Validate form inputs
     $request->validate([
         'Name' => 'required|string|max:255',
         'CandidateId' => 'required|integer|min:500|unique:candidates,CandidateId',
@@ -63,13 +54,11 @@ public function store(Request $request)
 
     if ($request->hasFile('photo')) {
         $photoPath = $request->file('photo')->store('photos', 'public'); 
-        // stores image in storage/app/public/photos
     }
     else{
          $photoPath = null;
     }
 
-    // Create new candidate record
     Candidate::create([
         'Name' => $request->input('Name'),
         'CandidateId' => $request->input('CandidateId'),
@@ -86,10 +75,9 @@ public function store(Request $request)
 }
 public function manageCandidates()
 {
-    // Get all rounds, order by past first, current active last
     $rounds = VotingRound::with('candidates')
-        ->orderByRaw("FIELD(status, 'active') ASC") // active round last
-        ->orderBy('created_at', 'desc')           // past rounds on top
+        ->orderByRaw("FIELD(status, 'active') ASC") 
+        ->orderBy('created_at', 'desc')           
         ->get();
 
     return view('admins.manage', compact('rounds'));
@@ -97,12 +85,11 @@ public function manageCandidates()
  public function edit($id)
     {
         $candidate = Candidate::findOrFail($id);
-        $rounds = VotingRound::all(); // so admin can choose/change round
+        $rounds = VotingRound::all(); 
 
         return view('candidates.edit', compact('candidate', 'rounds'));
     }
 
-    // Update candidate after edit
     public function update(Request $request, $id)
     {
         $candidate = Candidate::findOrFail($id);
@@ -126,7 +113,6 @@ public function manageCandidates()
         $candidate->Gender = $request->Gender;
         $candidate->round_id = $request->round_id;
 
-        // Update photo if uploaded
         if ($request->hasFile('photo')) {
             if ($candidate->photo) {
                 Storage::delete('public/'.$candidate->photo);

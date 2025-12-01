@@ -8,16 +8,14 @@
 </head>
 <body class="bg-gradient-to-r from-purple-300 to-indigo-600 text-white min-h-screen flex flex-col">
 
-    <!-- Navbar -->
     <nav class="flex justify-between items-center px-10 py-4 bg-purple-800 bg-opacity-70 shadow-md">
         <h1 class="text-2xl font-bold">Online Voting System</h1>
         <div class="space-x-6">
-            <a href="{{ route('login') }}" class="hover:underline">About Us</a>
-            <a href="{{ route('register') }}" class="hover:underline">Profile</a>
+            <a href="{{ route('login') }}" class="hover:underline">Login</a>
+            <a href="{{ route('register') }}" class="hover:underline">Register</a>
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <div class="flex flex-col justify-center items-center flex-grow text-center px-4">
         <h2 class="text-6xl font-extrabold mb-4">Welcome to the Online Voting Portal</h2>
         <p class="text-lg mb-12 max-w-2xl">
@@ -33,7 +31,6 @@
         </div>
     </div>
 
-    <!-- Footer -->
     <footer class="text-center py-4 bg-purple-800 bg-opacity-80">
         <p class="text-sm">&copy; {{ date('Y') }} Online Voting System. All rights reserved.</p>
     </footer>

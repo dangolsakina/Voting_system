@@ -24,7 +24,7 @@ class RegisterAdminController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role' => 'admin', // Automatically voter
+            'role' => 'admin', 
     ]);
     Auth::login($user);
     return redirect()->route('admins.dashboard')

@@ -33,6 +33,18 @@
             <label class="block text-gray-700 mb-1">Email</label>
             <input type="email" name="email" class="w-full border p-2 rounded" placeholder="Enter your email" required>
         </div>
+        <div>
+            <label class="block text-gray-700 mb-1">National Id</label>
+            <input type="text" name="national_id" placeholder="National ID" class="w-full border p-2 mb-3 rounded">
+        </div>
+        <div>
+            <label class="block text-gray-700 mb-1">Phone Number</label>
+            <input type="text" name="phone" placeholder="Phone Number" class="w-full border p-2 mb-3 rounded">
+        </div>
+        <div>
+            <label class="block text-gray-700 mb-1">Address</label>
+            <textarea name="address" placeholder="Address" class="w-full border p-2 mb-3 rounded"></textarea>
+        </div>
 
         <div>
             <label class="block text-gray-700 mb-1">Password</label>

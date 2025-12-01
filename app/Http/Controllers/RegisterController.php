@@ -18,18 +18,24 @@ class RegisterController extends Controller
         'name' => 'required|string|max:255',
         'email' => 'required|email|unique:users,email',
         'password' => 'required|min:6|confirmed',
-        
+        'national_id' => 'required|unique:users,national_id',
+        'phone' => 'required',
+        'address' => 'required',
     ]);
     $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role' => 'voter', // Automatically voter
+            'role' => 'voter', 
+            'national_id' => $request->national_id,
+            'phone' => $request->phone,
+            'address' => $request->address,
+            'status' => 'pending', 
     ]);
-    Auth::login($user);
-    return redirect()->route('voter.dashboard')
-                         ->with('success', 'Registration successful. Welcome, voter!');
-
+    
+     return redirect()
+            ->route('login')
+            ->with('success', 'Registration successful! Your account is awaiting admin approval.');
     }
    
 }

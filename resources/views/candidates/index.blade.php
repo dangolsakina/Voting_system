@@ -7,7 +7,6 @@
 </head>
 <body class="bg-gradient-to-r from-purple-300 to-indigo-600 min-h-screen p-6">
 
-  <!-- Back Button -->
   <a href="{{ route('admins.dashboard') }}" 
      class="absolute top-6 left-6 bg-purple-700 text-white px-4 py-2 rounded hover:bg-purple-900 transition">
       ← Back
@@ -62,7 +61,6 @@
                   <td class="border p-2">{{ $candidate->Gender }}</td>
                   <td class="border p-2">{{ $candidate->CandidateId }}</td>
 
-                  <!-- Edit & Delete -->
                   <td class="border p-2 flex justify-center space-x-2">
                     <a href="{{ route('candidates.edit', $candidate->id) }}" 
                        class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-800 transition">

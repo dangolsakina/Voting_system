@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use App\Models\VotingRound;
 class VotingRoundController extends Controller
 {
-    // Show all rounds
     public function index()
     {
         $rounds = VotingRound::all();
@@ -33,7 +32,6 @@ class VotingRoundController extends Controller
         return redirect()->route('round.create')->with('success', 'Round created successfully!');
     }
 
-    // Optional: Close a round
     public function closeRound($id)
     {
         $round = VotingRound::findOrFail($id);

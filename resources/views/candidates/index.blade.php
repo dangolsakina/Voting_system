@@ -8,7 +8,7 @@
 <body class="bg-gradient-to-r from-purple-300 to-indigo-600 min-h-screen p-6">
 
   <a href="{{ route('admins.dashboard') }}" 
-     class="absolute top-6 left-6 bg-purple-700 text-white px-4 py-2 rounded hover:bg-purple-900 transition">
+     class="absolute top-6 right-6 bg-purple-700 text-white px-4 py-2 rounded hover:bg-purple-900 transition">
       ← Back
   </a>
 
